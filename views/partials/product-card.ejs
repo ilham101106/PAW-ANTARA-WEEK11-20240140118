@@ -1,0 +1,77 @@
+<%
+const isAvailable = product.stock > 0;
+let badgeLabel = 'Tersedia';
+let badgeColor = 'green';
+if (product.stock === 0) {
+  badgeLabel = 'Habis';
+  badgeColor = 'red';
+} else if (product.stock <= 5) {
+  badgeLabel = 'Stok Menipis';
+  badgeColor = 'amber';
+}
+
+const discount = product.discount || 0;
+const finalPrice = discount > 0 ? Math.round(product.price * (1 - discount / 100)) : product.price;
+%>
+<div
+  class="product-card bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+  data-stock="<%= product.stock %>"
+  data-category="<%= product.category || 'Umum' %>"
+>
+  <div>
+    <div class="flex items-start justify-between gap-2 mb-2">
+      <div class="flex flex-wrap gap-1 items-center">
+        <%- include('badge', { label: product.category || 'Umum', color: 'indigo' }) %>
+        <% if (discount > 0) { %>
+          <%- include('badge', { label: `Diskon ${discount}%`, color: 'amber' }) %>
+        <% } %>
+      </div>
+      <button 
+        class="wishlist-btn p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-400 hover:text-rose-500"
+        data-id="<%= product.id %>"
+        data-name="<%= product.name %>"
+        data-price="<%= finalPrice %>"
+        title="Tambah ke Wishlist"
+      >
+        <svg class="w-5 h-5 heart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.684a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-semibold text-gray-800 dark:text-gray-100 text-base"><%= product.name %></h3>
+      <%- include('badge', { label: badgeLabel, color: badgeColor }) %>
+    </div>
+
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-3 line-clamp-2"><%= product.description || 'Tanpa deskripsi' %></p>
+  </div>
+
+  <div>
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <% if (discount > 0) { %>
+          <span class="text-xs text-gray-400 line-through block">Rp<%= Number(product.price).toLocaleString('id-ID') %></span>
+        <% } %>
+        <span class="text-blue-600 dark:text-blue-400 font-bold text-base">
+          Rp<%= Number(finalPrice).toLocaleString('id-ID') %>
+        </span>
+      </div>
+      <div class="text-right">
+        <span class="text-xs text-amber-500 font-medium block">★ <%= product.rating || '4.5' %></span>
+        <span class="text-xs text-gray-400 dark:text-gray-500">Stok: <%= product.stock %></span>
+      </div>
+    </div>
+
+    <button
+      class="add-to-cart-btn w-full <%= isAvailable ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-400 cursor-not-allowed' %> text-sm font-semibold py-2 rounded-lg transition-colors"
+      data-id="<%= product.id %>"
+      data-name="<%= product.name %>"
+      data-price="<%= finalPrice %>"
+      data-stock="<%= product.stock %>"
+      <%= isAvailable ? '' : 'disabled' %>
+    >
+      <%= isAvailable ? '+ Tambah ke Keranjang' : 'Stok Habis' %>
+    </button>
+  </div>
+</div>

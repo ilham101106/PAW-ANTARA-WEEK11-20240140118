@@ -1,0 +1,18 @@
+<%
+// Komponen badge generic - berbasis data (label + color), dipake di 2 tempat:
+// 1. status stok produk (partials/product-card.ejs)
+// 2. jumlah item keranjang (di-render ulang lewat JS versi, liat public/js/cart.js)
+const colorMap = {
+  green: 'bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-900/50 dark:text-emerald-300 dark:border-emerald-700',
+  red: 'bg-rose-100 text-rose-700 border-rose-300 dark:bg-rose-900/50 dark:text-rose-300 dark:border-rose-700',
+  amber: 'bg-amber-100 text-amber-700 border-amber-300 dark:bg-amber-900/50 dark:text-amber-300 dark:border-amber-700',
+  blue: 'bg-blue-100 text-blue-700 border-blue-300 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-700',
+  indigo: 'bg-indigo-100 text-indigo-700 border-indigo-300 dark:bg-indigo-900/50 dark:text-indigo-300 dark:border-indigo-700',
+  purple: 'bg-purple-100 text-purple-700 border-purple-300 dark:bg-purple-900/50 dark:text-purple-300 dark:border-purple-700',
+  gray: 'bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600',
+};
+const classes = colorMap[color] || colorMap.gray;
+%>
+<span class="inline-block px-2 py-1 text-xs font-semibold rounded-full border <%= classes %>">
+  <%= label %>
+</span>
